@@ -16,6 +16,8 @@
 ## docs
 
 - `docs/DEPLOYMENT_AND_ROADMAP.md`: current MVP capabilities and upgrade path.
+- `docs/assets/oncotarget_luad_infographic.png`: visual project summary for
+  GitHub and LinkedIn.
 
 ## examples
 

@@ -1,5 +1,7 @@
 # OncoTarget LUAD
 
+![Evidence-Grounded Target Prioritization](docs/assets/oncotarget_luad_infographic.png)
+
 Notebook-first scientific MVP for lung adenocarcinoma target prioritization.
 
 OncoTarget combines public disease-target evidence, a lightweight biomedical
