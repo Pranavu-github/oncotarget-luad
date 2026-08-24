@@ -1,0 +1,12 @@
+pandas
+numpy
+requests
+scipy
+scikit-learn
+joblib
+torch
+torch-geometric
+fastapi
+uvicorn
+groq
+mcp[cli]

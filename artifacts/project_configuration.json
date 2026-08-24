@@ -1,0 +1,78 @@
+{
+  "project_name": "Lung Adenocarcinoma Target Prioritization Engine",
+  "disease": {
+    "name": "lung adenocarcinoma",
+    "canonical_id": "MONDO_0005061"
+  },
+  "candidate_universe": {
+    "source": "Open Targets",
+    "selection": "Top 100 lung adenocarcinoma target associations"
+  },
+  "graph": {
+    "disease_nodes": 1,
+    "target_nodes": 100,
+    "disease_target_edges": 100,
+    "directed_string_edges_validated_run": 758,
+    "string_relation": [
+      "target",
+      "functionally_interacts_with",
+      "target"
+    ]
+  },
+  "target_features": [
+    "mutation_frequency",
+    "amplification_frequency",
+    "deep_deletion_frequency",
+    "expression_change"
+  ],
+  "split": {
+    "random_seed": 42,
+    "train_targets": 70,
+    "validation_targets": 15,
+    "test_targets": 15,
+    "type": "Transductive node-label split"
+  },
+  "model": {
+    "type": "GraphSAGE",
+    "architecture": "4 -> 16 -> 8 -> 1",
+    "output": "Predicted Open Targets association score",
+    "loss": "Mean squared error",
+    "optimizer": "Adam",
+    "early_stopping": true
+  },
+  "baseline": {
+    "type": "NGS-only MLP",
+    "architecture": "4 -> 16 -> 8 -> 1"
+  },
+  "evaluation": {
+    "validated_results": [
+      {
+        "model": "NGS-only MLP",
+        "MAE": 0.0811,
+        "RMSE": 0.1095,
+        "Spearman": 0.2071,
+        "Precision@5": 0.4
+      },
+      {
+        "model": "GraphSAGE",
+        "MAE": 0.066,
+        "RMSE": 0.0931,
+        "Spearman": 0.6679,
+        "Precision@5": 0.6
+      }
+    ]
+  },
+  "llm": {
+    "provider": "Groq",
+    "model": "openai/gpt-oss-20b",
+    "purpose": "Evidence synthesis only; not used for scoring or evidence retrieval."
+  },
+  "limitations": [
+    "The candidate universe is restricted to the top 100 Open Targets associations.",
+    "Open Targets association score is not experimental ground truth.",
+    "The graph split is transductive rather than fully inductive.",
+    "STRING functional relationships do not necessarily represent direct binding.",
+    "Druggability, safety and experimental validation are not included.",
+    "LLM explanations require grounding controls and scientific review."
+  ]
+}

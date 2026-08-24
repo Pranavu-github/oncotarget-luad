@@ -1,0 +1,39 @@
+# Credentials and local environment
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw or sensitive biomedical downloads
+*mutation_records*
+*cna_records*
+*.maf
+*.vcf
+*.vcf.gz
+
+# Large generated artifacts; publish only after explicit approval
+artifacts/*.pt
+artifacts/*.joblib
+artifacts/model_data.csv
+artifacts/target_rankings.csv
+artifacts/*training_history.csv

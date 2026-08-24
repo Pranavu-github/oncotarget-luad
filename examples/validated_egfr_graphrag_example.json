@@ -1,0 +1,76 @@
+{
+  "retrieved_evidence": {
+    "disease": "lung adenocarcinoma",
+    "disease_id": "MONDO_0005061",
+    "target_symbol": "EGFR",
+    "model_output": {
+      "predicted_association_score": 0.539,
+      "data_split": "test"
+    },
+    "known_association_evidence": {
+      "open_targets_association_score": 0.8217
+    },
+    "ngs_evidence": {
+      "mutation_frequency": 0.1237,
+      "amplification_frequency": 0.0509,
+      "deep_deletion_frequency": 0.0059,
+      "tumor_normal_expression_change": -0.1783
+    },
+    "network_neighbors": [
+      {
+        "target_symbol": "NRG1",
+        "relationship_type": "STRING functional association"
+      },
+      {
+        "target_symbol": "ERBB2",
+        "relationship_type": "STRING functional association"
+      },
+      {
+        "target_symbol": "PIK3CA",
+        "relationship_type": "STRING functional association"
+      },
+      {
+        "target_symbol": "CTNNB1",
+        "relationship_type": "STRING functional association"
+      },
+      {
+        "target_symbol": "KRAS",
+        "relationship_type": "STRING functional association"
+      }
+    ],
+    "sources": {
+      "association": "Open Targets",
+      "mutation_and_cna": "cBioPortal TCGA-LUAD",
+      "expression": "UCSC Xena TCGA-LUAD",
+      "network": "STRING functional network"
+    },
+    "limitations": [
+      "Association does not establish causality.",
+      "STRING functional association does not necessarily mean direct physical binding.",
+      "Druggability, safety and experimental validation are not yet included."
+    ]
+  },
+  "generated_explanation": {
+    "target_symbol": "EGFR",
+    "relevance_summary": "For EGFR in lung adenocarcinoma, the retrieved evidence contains a GraphSAGE predicted association score of 0.539 on the test split and an Open Targets association score of 0.8217.",
+    "ngs_support": [
+      "Mutation frequency is 0.1237 among mutation-profiled TCGA-LUAD samples.",
+      "Amplification frequency is 0.0509 among CNA-profiled TCGA-LUAD samples.",
+      "Deep-deletion frequency is 0.0059 among CNA-profiled TCGA-LUAD samples.",
+      "Tumour-normal expression change is -0.1783 log2-scale units, which is negative."
+    ],
+    "graph_support": [
+      "Retrieved STRING functional neighbours include NRG1, ERBB2, PIK3CA, CTNNB1, and KRAS."
+    ],
+    "limitations": [
+      "Association does not establish causality.",
+      "STRING functional association does not necessarily mean direct physical binding.",
+      "Druggability, safety and experimental validation are not yet included."
+    ],
+    "next_validation_steps": [
+      "Validate EGFR mutation, CNA and expression measurements in an independent lung adenocarcinoma cohort.",
+      "Perform controlled perturbation studies to test whether changing EGFR affects relevant cellular phenotypes.",
+      "Assess tractability, healthy-tissue safety and experimental reproducibility before therapeutic prioritization."
+    ]
+  }
+}
