@@ -15,8 +15,6 @@
 
 ## docs
 
-- `docs/PROJECT_OWNERSHIP_AND_INTERVIEW_GUIDE.md`: explanation guide for
-  interviews and project ownership review.
 - `docs/DEPLOYMENT_AND_ROADMAP.md`: current MVP capabilities and upgrade path.
 
 ## examples
